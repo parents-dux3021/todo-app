@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 할 일 관리 프로그램 (Todo App)
 
-## Getting Started
+Next.js, Tauri, SQLite를 이용해 만든 가볍고 빠른 윈도우용 할 일 관리 프로그램입니다.
 
-First, run the development server:
+---
 
+## 📌 주요 기능
+
+* **할 일 관리**: 새로운 할 일 추가, 내용 수정, 완료 체크, 개별 삭제
+* **보기 필터**: 전체 / 진행 중 / 완료 항목 모아보기
+* **일괄 정리**: 완료된 일 한 번에 삭제
+* **데이터 자동 저장**:
+  * 웹 모드: 인터넷 브라우저 로컬 저장소(`localStorage`)에 저장
+  * 윈도우 앱 모드: 내 컴퓨터 개인 장부 파일(SQLite `todos.db`)에 영구 저장
+
+---
+
+## 🛠️ 필수 설치 환경 (사전 준비)
+
+프로그램을 빌드하고 실행하려면 아래 도구들이 필요합니다:
+* **Node.js** (v20 이상)
+* **Rust** 및 **C++ 빌드 도구 (Visual Studio Build Tools)** (윈도우 데스크톱 실행용)
+
+---
+
+## 🚀 실행 방법
+
+프로젝트 폴더에서 터미널을 열고 아래 명령어를 입력합니다.
+
+### 1. 필요한 부품(패키지) 설치 (최초 1회)
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. 웹 브라우저에서 실행하기
+가볍게 인터넷 화면으로 기능을 확인할 수 있습니다.
+```bash
+npm run dev
+```
+* 브라우저에서 `http://localhost:3000` 주소로 접속합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. 진짜 윈도우 프로그램 창으로 실행하기
+컴퓨터 전용 프로그램 창으로 즉시 띄워서 사용합니다.
+```bash
+npm run tauri dev
+```
+*(처음 실행할 때는 부품 조립으로 인해 1~3분 정도 걸릴 수 있습니다.)*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. 윈도우 설치 파일(.exe) 만들기
+더블 클릭해서 깔 수 있는 정식 설치 프로그램을 만듭니다.
+```bash
+npm run tauri build
+```
+* 완성이 되면 `src-tauri/target/release/bundle/nsis/` 폴더 안에 설치 파일(`.exe`)이 생성됩니다.

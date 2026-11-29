@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "todo-app",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "com.todoapp.app",
   "build": {
     "frontendDist": "../out",
     "devUrl": "http://localhost:3000",
@@ -12,6 +12,7 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "할 일 관리",
         "width": 800,
         "height": 600,
